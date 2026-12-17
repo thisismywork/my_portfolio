@@ -6,7 +6,7 @@ const CONFIG = {
   whatsapp: "254797915496",                 // country code + number, no + or spaces
   instagram: "https://www.instagram.com/brianballers254",
   formspreeId: "",                          // e.g. "xyzabcde" from formspree.io. Leave empty to use email fallback
-  resume: "resume.pdf",
+   resume: "resume.pdf/BRIAN%20NJOROGE.pdf",
   links: {
     safebeaconRepo: "", safebeaconDemo: "",
     expenseRepo: "", expenseDemo: "",
