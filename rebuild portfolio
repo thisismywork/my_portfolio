@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brian Njoroge | Software &amp; Embedded Developer</title>
+<meta name="description" content="Brian Njoroge is a student software and embedded systems developer building web apps and connected hardware, including SafeBeacon, a wearable emergency alert wristband.">
+<meta property="og:title" content="Brian Njoroge | Software &amp; Embedded Developer">
+<meta property="og:description" content="Web apps and connected hardware. See SafeBeacon, a wearable SOS wristband with GPS.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>:root{
+  --bg:#F2F4F7; --panel:#FFFFFF; --ink:#0D1B2A; --muted:#4D5B6E; --line:#D5DBE3;
+  --beacon:#D92D20; --beacon-soft:rgba(217,45,32,.10); --term:#0D1B2A; --term-text:#CFE3FF;
+  --head:'Bricolage Grotesque',system-ui,sans-serif; --body:'IBM Plex Sans',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+:root[data-theme="dark"]{
+  --bg:#0A1220; --panel:#111C2E; --ink:#E8EDF4; --muted:#9AA8BC; --line:#23324B;
+  --beacon:#FF5A4D; --beacon-soft:rgba(255,90,77,.14); --term:#060C17; --term-text:#CFE3FF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--beacon);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:6px;z-index:2000}
+.skip:focus{left:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 1.5rem}
+
+/* Nav */
+header{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{font-family:var(--head);font-weight:800;font-size:1.15rem;text-decoration:none;display:flex;align-items:center;gap:.6rem}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--beacon);box-shadow:0 0 0 0 var(--beacon-soft);animation:ping 2.4s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 var(--beacon-soft)}70%{box-shadow:0 0 0 12px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.links{display:flex;gap:1.8rem;list-style:none}
+.links a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem;padding:.3rem 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.links a:hover,.links a.active{color:var(--ink);border-color:var(--beacon)}
+.ctrl{display:flex;gap:.6rem;align-items:center}
+.icon-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font-size:1.05rem;display:grid;place-items:center}
+.icon-btn:hover{border-color:var(--ink)}
+.burger{display:none}
+
+/* Hero */
+.hero{padding:clamp(3rem,8vw,6.5rem) 0 clamp(3rem,6vw,5rem)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:3.5rem;align-items:center}
+.status{display:inline-flex;align-items:center;gap:.55rem;font-size:.9rem;color:var(--muted);border:1px solid var(--line);background:var(--panel);padding:.35rem .85rem;border-radius:99px;margin-bottom:1.6rem}
+.status i{width:8px;height:8px;background:#16A34A;border-radius:50%}
+h1{font-family:var(--head);font-weight:800;font-size:clamp(2.6rem,6.4vw,4.9rem);line-height:1.02;letter-spacing:-.03em}
+.lede{font-size:1.2rem;color:var(--muted);max-width:34em;margin:1.4rem 0 2rem}
+.lede strong{color:var(--ink);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.4rem;border-radius:10px;font-weight:600;font-size:.98rem;text-decoration:none;border:1.5px solid var(--ink);cursor:pointer;font-family:var(--body);transition:transform .15s,background .2s,color .2s}
+.btn-primary{background:var(--ink);color:var(--bg)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--bg)}
+
+/* Live device readout (hero focal point) */
+.device{background:var(--term);color:var(--term-text);border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px -28px rgba(13,27,42,.55)}
+.device-bar{display:flex;justify-content:space-between;align-items:center;padding:.75rem 1rem;border-bottom:1px solid rgba(255,255,255,.08);font-family:var(--mono);font-size:.78rem;color:#8FA6C4}
+.device-bar b{display:flex;align-items:center;gap:.5rem;font-weight:500}
+.led{width:9px;height:9px;border-radius:50%;background:#22C55E;transition:background .2s}
+.device.alert .led{background:var(--beacon);animation:ping 1s infinite}
+.readout{font-family:var(--mono);font-size:.86rem;line-height:1.8;padding:1.2rem 1.2rem .6rem;min-height:178px;white-space:pre-wrap;word-break:break-word}
+.readout .k{color:#7DD3FC}.readout .s{color:#FCD34D}.readout .t{color:#FF8A80}
+.hold-wrap{padding:.6rem 1.2rem 1.4rem}
+.hold{position:relative;width:100%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:#fff;border-radius:10px;padding:.9rem 1rem;font:500 .9rem var(--body);cursor:pointer;overflow:hidden;touch-action:none;user-select:none}
+.hold span{position:relative;z-index:1}
+.hold-fill{position:absolute;inset:0;width:0;background:var(--beacon);opacity:.85}
+.hint{font-size:.78rem;color:#8FA6C4;margin-top:.6rem;font-family:var(--mono)}
+
+/* Sections */
+section{padding:clamp(3.5rem,7vw,6rem) 0;border-top:1px solid var(--line)}
+.sec-head{max-width:640px;margin-bottom:3rem}
+h2{font-family:var(--head);font-weight:700;font-size:clamp(1.9rem,4vw,2.8rem);letter-spacing:-.02em;line-height:1.1}
+.sec-head p{color:var(--muted);margin-top:.9rem;font-size:1.05rem}
+
+/* About */
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:3.5rem;align-items:start}
+.portrait{aspect-ratio:4/5;border-radius:16px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;overflow:hidden;position:relative}
+.portrait img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.portrait .initials{font-family:var(--head);font-weight:800;font-size:5rem;color:var(--line)}
+.about-text p{color:var(--muted);font-size:1.05rem;margin-bottom:1.1rem;max-width:36em}
+.about-text p strong{color:var(--ink);font-weight:600}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.8rem}
+.fact{padding:1rem 1.1rem;border-left:3px solid var(--beacon);background:var(--panel);border-radius:0 10px 10px 0}
+.fact b{display:block;font-family:var(--head);font-size:1.05rem}
+.fact span{color:var(--muted);font-size:.9rem}
+
+/* Projects */
+.featured{display:grid;grid-template-columns:1.05fr .95fr;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:1.6rem}
+.featured-body{padding:2.4rem}
+.badge{display:inline-block;font-size:.8rem;font-weight:600;color:var(--beacon);background:var(--beacon-soft);padding:.25rem .7rem;border-radius:99px;margin-bottom:1rem}
+.featured h3,.card h3{font-family:var(--head);font-weight:700;font-size:1.6rem;letter-spacing:-.01em;line-height:1.15}
+.featured p,.card p{color:var(--muted);margin:.8rem 0 1.1rem}
+.points{list-style:none;margin-bottom:1.3rem}
+.points li{position:relative;padding-left:1.4rem;margin-bottom:.5rem;color:var(--muted);font-size:.97rem}
+.points li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:2px;background:var(--beacon)}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.3rem}
+.tag{font-family:var(--mono);font-size:.76rem;padding:.25rem .6rem;border:1px solid var(--line);border-radius:6px;color:var(--muted);background:var(--bg)}
+.plinks{display:flex;gap:1.3rem;font-weight:600;font-size:.95rem}
+.plinks a{text-decoration:none;border-bottom:2px solid var(--beacon);padding-bottom:1px}
+.plinks a:hover{color:var(--beacon)}
+.featured-art{background:var(--term);display:grid;place-items:center;padding:2rem}
+.featured-art svg{width:100%;max-width:380px;height:auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:2rem;transition:border-color .2s}
+.card:hover{border-color:var(--ink)}
+.card h3{font-size:1.35rem}
+
+/* Skills */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem}
+.skill h3{font-family:var(--head);font-size:1.05rem;margin-bottom:.9rem;padding-bottom:.7rem;border-bottom:2px solid var(--ink)}
+.skill ul{list-style:none}
+.skill li{padding:.4rem 0;color:var(--muted);border-bottom:1px solid var(--line);font-size:.97rem}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:3.5rem}
+.contact-list{list-style:none;margin-top:1.8rem;display:grid;gap:.8rem}
+.contact-list a{display:flex;align-items:center;gap:.9rem;text-decoration:none;padding:.85rem 1rem;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-weight:500;transition:border-color .2s,transform .15s}
+.contact-list a:hover{border-color:var(--ink);transform:translateX(4px)}
+.contact-list svg{width:22px;height:22px;fill:currentColor;flex:none}
+.contact-list small{display:block;color:var(--muted);font-weight:400;font-size:.82rem}
+form{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:2rem}
+.field{margin-bottom:1.2rem}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:.4rem}
+input,textarea{width:100%;padding:.8rem .95rem;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+input:focus,textarea:focus{outline:none;border-color:var(--beacon)}
+textarea{min-height:140px;resize:vertical}
+.hp{position:absolute;left:-9999px}
+.msg{margin-top:1rem;font-size:.95rem;min-height:1.4em}
+.msg.ok{color:#15803D}.msg.err{color:var(--beacon)}
+footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+.top{position:fixed;right:1.5rem;bottom:1.5rem;opacity:0;pointer-events:none;transition:opacity .25s;z-index:90}
+.top.visible{opacity:1;pointer-events:auto}
+
+/* Page-load: one orchestrated reveal on the hero only */
+@media (prefers-reduced-motion:no-preference){
+  .hero-grid>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+  .hero-grid>*:nth-child(2){animation-delay:.15s}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dot,.device.alert .led{animation:none}}
+
+@media (max-width:920px){
+  .hero-grid,.about,.featured,.contact{grid-template-columns:1fr}
+  .skills{grid-template-columns:1fr 1fr}
+  .featured-art{order:-1;padding:1.5rem}
+  .portrait{max-width:320px}
+}
+@media (max-width:720px){
+  .burger{display:grid}
+  .links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:.5rem 1.5rem 1rem}
+  .links.open{display:flex}
+  .links a{display:block;padding:.8rem 0}
+  .grid2,.facts,.skills{grid-template-columns:1fr}
+  .featured-body{padding:1.6rem}
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="folio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home"><span class="dot"></span>Brian Njoroge</a>
+    <ul class="links" id="links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="ctrl">
+      <button class="icon-btn" id="theme" aria-label="Switch to dark theme">🌙</button>
+      <button class="icon-btn burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<div class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="status"><i></i>Open to internships and junior roles</div>
+      <h1>Brian Njoroge</h1>
+      <p class="lede"><strong>Software and embedded developer.</strong> I build web apps and connected hardware that work in the real world, from a GPS emergency wristband to dashboards that show what a device is doing.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="#projects">See my projects</a>
+        <a class="btn btn-ghost" href="#contact">Contact me</a>
+        <a class="btn btn-ghost" href="resume.pdf" download data-resume>Download résumé</a>
+      </div>
+    </div>
+
+    <div class="device" id="device" aria-label="Interactive demo of the SafeBeacon device output">
+      <div class="device-bar"><b><span class="led"></span>safebeacon / serial 9600</b><span id="clock">00:00:00</span></div>
+      <pre class="readout" id="readout" aria-live="off"></pre>
+      <div class="hold-wrap">
+        <button class="hold" id="hold" type="button"><span class="hold-fill" id="fill"></span><span id="holdLabel">Hold 1 second to send SOS</span></button>
+        <p class="hint">A live demo of my SafeBeacon firmware output.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about">
+    <div class="portrait">
+      <span class="initials" aria-hidden="true">BN</span>
+      <img src="images/profile.jpeg" alt="Portrait of Brian Njoroge" onerror="this.remove()">
+    </div>
+    <div class="about-text">
+      <h2>I like building things that people can rely on.</h2>
+      <p style="margin-top:1.2rem">I'm a student developer who works across the stack, from <strong>web interfaces</strong> to <strong>microcontroller firmware</strong>. I enjoy problems where software meets the physical world, because the result has to work every time, not just in a demo.</p>
+      <p>My capstone project, <strong>SafeBeacon</strong>, is a wearable that sends an SOS with GPS coordinates when a hidden button is held. I wrote the firmware, the serial-to-cloud bridge and the live dashboard myself.</p>
+      <div class="facts">
+        <div class="fact"><b>Web</b><span>HTML, CSS, JavaScript, React</span></div>
+        <div class="fact"><b>Embedded</b><span>Arduino, ESP32, C++</span></div>
+        <div class="fact"><b>Cloud</b><span>Firebase, Node.js</span></div>
+        <div class="fact"><b>Focus</b><span>Safety and IoT systems</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Selected projects</h2>
+      <p>Each one solves a specific problem. SafeBeacon is the one I'd like to talk about first.</p>
+    </div>
+
+    <article class="featured">
+      <div class="featured-body">
+        <span class="badge">Capstone project</span>
+        <h3>SafeBeacon: wearable emergency alert wristband</h3>
+        <p>A discreet wristband that lets someone in danger send their location to a trusted contact without drawing attention.</p>
+        <ul class="points">
+          <li>Hold a hidden button for one second to trigger an SOS</li>
+          <li>Reads live GPS from a NEO-6M module and outputs one JSON line over serial</li>
+          <li>A Node.js bridge using firebase-admin writes each reading to Firestore</li>
+          <li>A dashboard listens to Firestore and updates as readings arrive</li>
+          <li>Planned: ESP32 with a SIM800L GSM module to send the SOS by SMS</li>
+        </ul>
+        <div class="tags"><span class="tag">Arduino C++</span><span class="tag">NEO-6M GPS</span><span class="tag">Node.js</span><span class="tag">Firebase</span><span class="tag">ESP32</span><span class="tag">SIM800L</span></div>
+        <div class="plinks"><a href="#" data-link="safebeaconRepo">Source code</a><a href="#" data-link="safebeaconDemo">Live dashboard</a></div>
+      </div>
+      <div class="featured-art" aria-hidden="true">
+        <svg viewBox="0 0 320 260" fill="none" stroke="#CFE3FF" stroke-width="1.6">
+          <rect x="40" y="95" width="240" height="70" rx="35" stroke-width="2.4"/>
+          <rect x="105" y="108" width="110" height="44" rx="8"/>
+          <circle cx="160" cy="130" r="9" stroke="#FF5A4D" stroke-width="2.4"/>
+          <circle cx="160" cy="130" r="22" stroke="#FF5A4D" opacity=".55"/>
+          <circle cx="160" cy="130" r="38" stroke="#FF5A4D" opacity=".25"/>
+          <path d="M70 95V62M250 95V62M70 165v33M250 165v33" opacity=".5"/>
+          <path d="M20 40q140-46 280 0" stroke-dasharray="3 7" opacity=".5"/>
+          <path d="M20 225q140 36 280 0" stroke-dasharray="3 7" opacity=".5"/>
+        </svg>
+      </div>
+    </article>
+
+    <div class="grid2">
+      <article class="card">
+        <span class="badge">Web app</span>
+        <h3>M-Pesa Expense Tracker</h3>
+        <p>Paste an M-Pesa message and the app extracts the amount, recipient and date, then groups spending by category so students can see where their money goes.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">JavaScript</span><span class="tag">Firebase</span></div>
+        <div class="plinks"><a href="#" data-link="expenseRepo">Source code</a><a href="#" data-link="expenseDemo">Live demo</a></div>
+      </article>
+      <article class="card">
+        <span class="badge">IoT</span>
+        <h3>Soil Moisture Monitor</h3>
+        <p>An ESP32 reads soil moisture and sends the values to a web dashboard, so a farmer can see when crops need water without walking the field.</p>
+        <div class="tags"><span class="tag">ESP32</span><span class="tag">C++</span><span class="tag">Node.js</span><span class="tag">Chart.js</span></div>
+        <div class="plinks"><a href="#" data-link="soilRepo">Source code</a><a href="#" data-link="soilDemo">Live demo</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head"><h2>Skills</h2><p>The tools I use to take a project from idea to working system.</p></div>
+    <div class="skills">
+      <div class="skill"><h3>Frontend</h3><ul><li>HTML and CSS</li><li>JavaScript</li><li>React</li><li>Responsive design</li></ul></div>
+      <div class="skill"><h3>Backend and cloud</h3><ul><li>Node.js</li><li>Python</li><li>Firebase and Firestore</li><li>REST APIs</li></ul></div>
+      <div class="skill"><h3>Embedded</h3><ul><li>Arduino and C++</li><li>ESP32</li><li>GPS and GSM modules</li><li>Serial communication</li></ul></div>
+      <div class="skill"><h3>Workflow</h3><ul><li>Git and GitHub</li><li>GitHub Pages</li><li>Figma</li><li>Debugging hardware and software</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Let's work together</h2>
+      <p style="color:var(--muted);margin-top:.9rem;font-size:1.05rem;max-width:30em">I'm looking for internships and junior roles in software or embedded systems. Send a message and I'll reply within two days.</p>
+      <ul class="contact-list">
+        <li><a href="#" data-link="email"><svg viewBox="0 0 24 24"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L12 9.548l8.073-6.055C21.69 2.28 24 3.434 24 5.457z"/></svg><span>Email<small data-text="email">briannjoroge7788@gmail.com</small></span></a></li>
+        <li><a href="#" data-link="linkedin" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>LinkedIn<small>Connect with me</small></span></a></li>
+        <li><a href="#" data-link="github" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 0C5.371 0 0 5.373 0 12c0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.015 2.898-.015 3.293 0 .322.216.694.825.576C20.565 21.795 24 17.298 24 12c0-6.627-5.373-12-12-12z"/></svg><span>GitHub<small>See my code</small></span></a></li>
+        <li><a href="#" data-link="whatsapp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg><span>WhatsApp<small>Message me directly</small></span></a></li>
+        <li><a href="#" data-link="instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg><span>Instagram<small>Follow my work</small></span></a></li>
+      </ul>
+    </div>
+
+    <form id="form" novalidate>
+      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="message">Message</label><textarea id="message" name="message" required></textarea></div>
+      <button class="btn btn-primary" type="submit" id="send">Send message</button>
+      <p class="msg" id="msg"/* ====== EDIT THIS BLOCK: put your real links here ====== */
+const CONFIG = {
+  email: "briannjoroge7788@gmail.com",
+  linkedin: "https://www.linkedin.com/in/brian-njoroge-b6498137b",
+  github: "https://github.com/thisismywork/my_portfolio",
+  whatsapp: "254797915496",                 // country code + number, no + or spaces
+  instagram: "https://www.instagram.com/brianballers254",
+  formspreeId: "",                          // e.g. "xyzabcde" from formspree.io. Leave empty to use email fallback
+  resume: "resume.pdf",
+  links: {
+    safebeaconRepo: "", safebeaconDemo: "",
+    expenseRepo: "", expenseDemo: "",
+    soilRepo: "", soilDemo: ""
+  }
+};
+/* ======================================================= */
+
+const $ = s => document.querySelector(s);
+
+/* Wire links. Project links with no URL are hidden instead of pointing nowhere. */
+const map = {
+  email: "mailto:" + CONFIG.email, linkedin: CONFIG.linkedin, github: CONFIG.github, instagram: CONFIG.instagram,
+  whatsapp: "https://wa.me/" + CONFIG.whatsapp, ...CONFIG.links
+};
+document.querySelectorAll("[data-link]").forEach(a => {
+  const url = map[a.dataset.link];
+  if (url) { a.href = url; if (url.startsWith("http")) { a.target = "_blank"; a.rel = "noopener"; } }
+  else a.remove();
+});
+document.querySelectorAll('[data-text="email"]').forEach(el => el.textContent = CONFIG.email);
+document.querySelectorAll("[data-resume]").forEach(a => a.href = CONFIG.resume);
+
+/* Theme */
+const root = document.documentElement, themeBtn = $("#theme");
+function setTheme(t){
+  root.dataset.theme = t;
+  themeBtn.textContent = t === "dark" ? "☀️" : "🌙";
+  themeBtn.setAttribute("aria-label", t === "dark" ? "Switch to light theme" : "Switch to dark theme");
+  try { localStorage.setItem("theme", t); } catch(e){}
+}
+let saved = null; try { saved = localStorage.getItem("theme"); } catch(e){}
+setTheme(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+themeBtn.onclick = () => setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+
+/* Mobile menu */
+const burger = $("#burger"), links = $("#links");
+burger.onclick = () => { const o = links.classList.toggle("open"); burger.setAttribute("aria-expanded", o); };
+links.querySelectorAll("a").forEach(a => a.onclick = () => { links.classList.remove("open"); burger.setAttribute("aria-expanded", false); });
+
+/* Active nav link */
+const navObs = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.querySelectorAll("a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+}), { rootMargin: "-45% 0px -50% 0px" });
+["about","projects","skills","contact"].forEach(id => navObs.observe(document.getElementById(id)));
+
+/* Back to top */
+const topBtn = $("#top");
+addEventListener("scroll", () => topBtn.classList.toggle("visible", scrollY > 400), { passive: true });
+topBtn.onclick = () => scrollTo({ top: 0 });
+
+/* ---- Hero device demo ---- */
+const readout = $("#readout"), device = $("#device"), hold = $("#hold"), fill = $("#fill"), label = $("#holdLabel");
+let t0 = Date.now(), sos = false, holdTimer = null, raf = null, started = 0, sats = 4;
+const pad = n => String(n).padStart(2, "0");
+function render(){
+  const up = Math.floor((Date.now() - t0) / 1000);
+  $("#clock").textContent = pad(Math.floor(up/3600)) + ":" + pad(Math.floor(up%3600/60)) + ":" + pad(up%60);
+  const state = sos ? '<span class="t">true</span>' : '<span class="s">false</span>';
+  readout.innerHTML =
+`{
+  <span class="k">"device"</span>: <span class="s">"safebeacon"</span>,
+  <span class="k">"sos"</span>: ${state},
+  <span class="k">"satellites"</span>: <span class="s">${sats}</span>,
+  <span class="k">"uptime_s"</span>: <span class="s">${up}</span>
+}`;
+}
+setInterval(() => { sats = 4 + Math.floor(Math.random()*3); render(); }, 1000);
+render();
+
+function startHold(){
+  if (holdTimer || sos) return;
+  started = performance.now();
+  const step = () => { fill.style.width = Math.min(100, (performance.now()-started)/10) + "%"; raf = requestAnimationFrame(step); };
+  raf = requestAnimationFrame(step);
+  holdTimer = setTimeout(() => {
+    sos = true; device.classList.add("alert"); label.textContent = "SOS sent. Alert received by dashboard."; render();
+    cancelAnimationFrame(raf);
+    setTimeout(() => { sos = false; device.classList.remove("alert"); fill.style.width = "0"; label.textContent = "Hold 1 second to send SOS"; render(); }, 3500);
+  }, 1000);
+}
+function endHold(){
+  if (sos) return;
+  clearTimeout(holdTimer); holdTimer = null; cancelAnimationFrame(raf); fill.style.width = "0";
+}
+hold.addEventListener("pointerdown", startHold);
+["pointerup","pointerleave","pointercancel"].forEach(e => hold.addEventListener(e, () => { holdTimer && !sos && endHold(); }));
+hold.addEventListener("keydown", e => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); startHold(); } });
+hold.addEventListener("keyup", e => { if (e.key === " " || e.key === "Enter") endHold(); });
+
+/* ---- Contact form ---- */
+const form = $("#form"), msg = $("#msg"), send = $("#send");
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  msg.className = "msg";
+  const d = Object.fromEntries(new FormData(form));
+  if (d._gotcha) return;
+  if (!d.name.trim() || !/^\S+@\S+\.\S+$/.test(d.email) || !d.message.trim()) {
+    msg.textContent = "Please enter your name, a valid email and a message."; msg.classList.add("err"); return;
+  }
+  if (!CONFIG.formspreeId) {
+    const body = encodeURIComponent(d.message + "\n\nFrom: " + d.name + " (" + d.email + ")");
+    location.href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("Portfolio message from " + d.name) + "&body=" + body;
+    msg.textContent = "Opening your email app to send this message."; msg.classList.add("ok"); return;
+  }
+  send.disabled = true; send.textContent = "Sending...";
+  try {
+    const r = await fetch("https://formspree.io/f/" + CONFIG.formspreeId, {
+      method: "POST", headers: { "Accept": "application/json", "Content-Type": "application/json" }, body: JSON.stringify(d)
+    });
+    if (!r.ok) throw 0;
+    form.reset(); msg.textContent = "Message sent. I'll reply within two days."; msg.classList.add("ok");
+  } catch (_) {
+    msg.textContent = "The message didn't send. Please email me directly at " + CONFIG.email + "."; msg.classList.add("err");
+  }
+  send.disabled = false; send.textContent = "Send message";
+});
+ role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>&copy; 2026 Brian Njoroge</span><span>Built with HTML, CSS and JavaScript</span></div></footer>
+
+<button class="icon-btn top" id="top" aria-label="Back to top">↑</button>
+
+<script src="script.js"></script>
+</body>
+</html>
